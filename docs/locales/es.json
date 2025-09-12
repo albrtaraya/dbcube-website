@@ -1,0 +1,31 @@
+{
+  "search": {
+    "placeholder": "Buscar en la documentación..."
+  },
+  "toc": {
+    "title": "Tabla de contenidos"
+  },
+  "article": {
+    "contributors": "Colaboradores",
+    "last_updated": "Última actualización",
+    "edit_page": "Editar esta página",
+    "edit_on_github": "Editar en GitHub"
+  },
+  "aside": {
+    "navigation": "Navegación"
+  },
+  "alert": {
+    "info": "Información",
+    "success": "Éxito", 
+    "warning": "Advertencia",
+    "error": "Error"
+  },
+  "footer": {
+    "links": "Enlaces útiles"
+  },
+  "common": {
+    "learn_more": "Aprende más",
+    "get_started": "Comenzar",
+    "read_more": "Leer más"
+  }
+}

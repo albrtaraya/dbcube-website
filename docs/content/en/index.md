@@ -1,26 +1,23 @@
 ---
 seo:
-  title: Write beautiful docs with Markdown
-  description: Ship fast, flexible, and SEO-optimized documentation with beautiful
-    design out of the box. Docus brings together the best of the Nuxt ecosystem.
-    Powered by Nuxt UI Pro.
+  title: DBCube - Modern Database Toolkit for JavaScript & TypeScript
+  description: Powerful, lightweight ORM and query builder that combines JavaScript developer experience with Rust performance. Supporting MySQL, PostgreSQL, SQLite, and MongoDB with a unified API.
 ---
 
 ::u-page-hero
 #title
-Write beautiful docs with Markdown
+The Modern Database Toolkit for JavaScript & TypeScript
 
 #description
-Ship fast, flexible, and SEO-optimized documentation with beautiful design out of the box.
-
-Docus brings the best of the Nuxt ecosystem.
+DBCube is a powerful, lightweight ORM and query builder that combines JavaScript developer experience with Rust performance. :br
+Supporting MySQL, PostgreSQL, SQLite, and MongoDB with a unified API.
 
 #links
   :::u-button
   ---
   color: neutral
   size: xl
-  to: en/getting-started/installation
+  to: en/getting-started/introduction
   trailing-icon: i-lucide-arrow-right
   ---
   Get started
@@ -31,15 +28,15 @@ Docus brings the best of the Nuxt ecosystem.
   color: neutral
   icon: simple-icons-github
   size: xl
-  to: https://github.com/nuxt-content/docus
+  to: https://github.com/Dbcube/query-builder
   variant: outline
   ---
   Star on GitHub
   :::
 
 #headline
-  :::u-button{size="sm" to="/en/getting-started/migration" variant="outline"}
-  Docus v4 →
+  :::u-button{size="sm" to="/en/getting-started/installation" variant="outline"}
+  Version 1.1.65 →
   :::
 ::
 
@@ -50,16 +47,16 @@ Docus brings the best of the Nuxt ecosystem.
     spotlight: true
     class: group col-span-2 lg:col-span-1
     target: _blank
-    to: https://nuxt.com
+    to: https://rust-lang.org
     ---
       :::::floating-nuxt
       :::::
     
     #title
-    Built with [Nuxt 4]{.text-primary}
+    Powered by [Rust Engine]{.text-primary}
     
     #description
-    Optimized by the most famous Vue framework. Docus gives you everything you need to build fast, performant, and SEO-friendly websites.
+    Hybrid architecture combining JavaScript developer experience with Rust performance. Lightning-fast query execution with connection pooling and optimization.
     ::::
   
     ::::u-page-card
@@ -67,7 +64,7 @@ Docus brings the best of the Nuxt ecosystem.
     spotlight: true
     class: col-span-2
     target: _blank
-    to: https://ui.nuxt.com/pro
+    to: /guides/schemas
     ---
       :::::u-color-mode-image
       ---
@@ -81,10 +78,10 @@ Docus brings the best of the Nuxt ecosystem.
       :::::
     
     #title
-    Powered by [Nuxt UI Pro]{.text-primary}
+    Visual [Schema Definition]{.text-primary}
     
     #description
-    Beautiful out of the box, minimal by design but highly customizable. Docus leverages Nuxt UI Pro to give you the best docs writing experience with zero boilerplate, just focus on your content.
+    Beautiful .cube files for defining database schemas, relationships, and triggers. Complete with VS Code extension for syntax highlighting, validation, and IntelliSense support.
     ::::
   
     ::::u-page-card
@@ -94,22 +91,36 @@ Docus brings the best of the Nuxt ecosystem.
     target: _blank
     ---
       :::::tabs
-        ::::::tabs-item{.mt-5 icon="i-lucide-eye" label="Preview"}
+        ::::::tabs-item{.mt-5 icon="i-lucide-eye" label="Query Builder"}
           :::::::div{.flex.flex-col.gap-4}
             ::::::::note{.my-0}
-            Here's some additional information for you.
+            ```typescript
+            const users = await db.table('users')
+              .select(['id', 'name', 'email'])
+              .where('active', true)
+              .orderBy('created_at', 'desc')
+              .limit(10)
+              .get();
+            ```
             ::::::::
           
             ::::::::tip{.my-0}
-            Here's a helpful suggestion.
+            ```typescript
+            await db.table('posts')
+              .join('users', 'posts.user_id', '=', 'users.id')
+              .where('posts.status', 'published')
+              .select(['posts.title', 'users.name'])
+              .get();
+            ```
             ::::::::
           
             ::::::::warning{.my-0}
-            Be careful with this action as it might have unexpected results.
-            ::::::::
-          
-            ::::::::caution{.my-0}
-            This action cannot be undone.
+            ```typescript
+            await db.transaction(async (trx) => {
+              const user = await trx.table('users').insert({...});
+              await trx.table('profiles').insert({user_id: user.id});
+            });
+            ```
             ::::::::
           :::::::
         ::::::
@@ -118,33 +129,36 @@ Docus brings the best of the Nuxt ecosystem.
         ---
         class: mt-5 mb-2 text-xs overflow-x-auto
         icon: i-lucide-code
-        label: Code
+        label: Schema
         ---
-        ```mdc
-        ::note
-        Here's some additional information.
-        ::
+        ```cube
+        @database("myapp");
         
-        ::tip
-        Here's a helpful suggestion.
-        ::
-        
-        ::warning
-        Be careful with this action as it might have unexpected results.
-        ::
-        
-        ::caution
-        This action cannot be undone.
-        ::
+        @columns({
+          id: {
+            type: "int";
+            options: ["primary", "autoincrement"];
+          };
+          name: {
+            type: "varchar";
+            length: "255";
+            options: ["not null"];
+          };
+          email: {
+            type: "varchar";
+            length: "255";
+            options: ["not null", "unique"];
+          };
+        });
         ```
         ::::::
       :::::
     
     #title
-    Enhanced Markdown syntax by [Nuxt Content]{.text-primary}
+    Fluent API with [Type Safety]{.text-primary}
     
     #description
-    The only thing you need to take care about is writing your content. Write your pages in Markdown and extend with MDC syntax to embed Nuxt UI or custom Vue components. Structure, routing, and rendering are handled for you.
+    Modern query builder with full TypeScript support. Write clean, readable database queries with intelligent auto-completion and compile-time validation.
     ::::
   
     ::::u-page-card
@@ -154,27 +168,25 @@ Docus brings the best of the Nuxt ecosystem.
     target: _blank
     ---
       :::::div{.bg-elevated.rounded-lg.p-3.overflow-x-auto}
-      ```ts [app.config.ts]
-      export default defineAppConfig({
-        ui: {
-          colors: {
-            primary: 'green',
-            secondary: 'sky',
-          },
-        },
-        socials: {
-          x: 'https://x.com/nuxt_js',
-          nuxt: 'https://nuxt.com'
-        }
-      })
+      ```ts [dbcube.config.js]
+      module.exports = (dbcube) => {
+        dbcube.addDatabase({
+          name: 'myapp',
+          engine: 'mysql',
+          host: 'localhost',
+          database: 'myapp_db',
+          username: 'root',
+          password: 'password'
+        });
+      };
       ```
       :::::
     
     #title
-    Customize with [Nuxt App Config]{.text-primary}
+    Multi-Database [Configuration]{.text-primary}
     
     #description
-    Update colors, social links, header logos and component styles globally using the `app.config.ts`, no direct code modifications required.
+    Single configuration for MySQL, PostgreSQL, SQLite, and MongoDB. Switch between databases without changing your application code.
     ::::
   
     ::::u-page-card
@@ -187,10 +199,10 @@ Docus brings the best of the Nuxt ecosystem.
       :::::
     
     #title
-    [Nuxt Color]{.text-primary} mode
+    [CLI Tools]{.text-primary} included
     
     #description
-    Built-in dark mode provided, no configuration required.
+    Powerful command-line interface for database management, schema migrations, data seeding, and development workflows.
     ::::
   
     ::::u-page-card
@@ -213,10 +225,10 @@ Docus brings the best of the Nuxt ecosystem.
       :::::
     
     #title
-    Built-in navigation and [full-text search]{.text-primary}
+    Complete [Developer Experience]{.text-primary}
     
     #description
-    Only focus on ordering your content, Docus handles the search modal and auto-generates the side navigation for you.
+    VS Code extension with syntax highlighting, comprehensive documentation, examples, and community support for productive database development.
     ::::
   
     ::::u-page-card
@@ -230,10 +242,10 @@ Docus brings the best of the Nuxt ecosystem.
       :::::
     
     #title
-    Collaborate on [Nuxt Studio]{.text-primary}
+    Built for [Performance]{.text-primary}
     
     #description
-    Write and manage your content visually, with zero Markdown knowledge required. Let your non technical colleagues collaborate on the documentation and integrate Vue components without code skills.
+    Rust-powered query engine delivers exceptional performance while maintaining JavaScript simplicity. Connection pooling, query optimization, and efficient data handling included.
     ::::
   
     ::::u-page-card
@@ -241,7 +253,7 @@ Docus brings the best of the Nuxt ecosystem.
     spotlight: true
     class: col-span-2 lg:col-span-1
     target: _blank
-    to: https://image.nuxt.com/
+    to: https://github.com/Dbcube/query-builder
     ---
       :::::div{.flex-1.flex.items-center.justify-center}
         ::::::u-color-mode-image
@@ -255,10 +267,10 @@ Docus brings the best of the Nuxt ecosystem.
       :::::
     
     #title
-    [Nuxt Image]{.text-primary} optimization
+    [Open Source]{.text-primary} & Community
     
     #description
-    Docus automatically converts Markdown images to use `<NuxtImg>` .
+    MIT licensed and community-driven. Contribute, report issues, and help shape the future of database development.
     ::::
   :::
 ::

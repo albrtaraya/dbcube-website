@@ -3,27 +3,30 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/plausible', '@nuxtjs/i18n'],
   css: ['~/assets/css/main.css'],
   site: {
-    name: 'Docus',
+    name: 'DBCube Documentation',
   },
   compatibilityDate: '2025-07-18',
   i18n: {
     defaultLocale: 'en',
     locales: [{
       code: 'en',
-      name: 'English',
+      name: 'English'
     }, {
-      code: 'fr',
-      name: 'Français',
-    }],
+      code: 'es',
+      name: 'Español'
+    }]
+  },
+  content: {
+    locales: ['en', 'es'],
+    defaultLocale: 'en'
   },
   llms: {
-    domain: 'https://docus.dev',
-    title: 'Docus',
-    description: 'Write beautiful docs with Markdown.',
+    domain: 'http://localhost:3000',
+    title: 'DBCube Documentation',
+    description: 'The modern database toolkit for JavaScript & TypeScript for Now',
     full: {
-      title: 'Docus',
-      description: 'Write beautiful docs with Markdown.',
+      title: 'DBCube Documentation',
+      description: 'Powerful, lightweight ORM and query builder that combines JavaScript developer experience with Rust performance.',
     },
   },
-
 })
